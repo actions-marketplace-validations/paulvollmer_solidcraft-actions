@@ -1,38 +1,38 @@
 ---
 name: Bug report
-about: Create a report to help us improve
+about: The action fails to install solidcraft-cli, or installs the wrong one
 title: ''
-labels: ''
+labels: bug
 assignees: ''
-
 ---
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+**What went wrong**
+A short description of the failure. Bugs in the SolidCraft app or `solidcraft-cli` itself belong on [tangency-labs/solidcraft](https://github.com/tangency-labs/solidcraft/issues).
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Go to '...'
-2. Click on '....'
-3. Scroll down to '....'
-4. See error
+**Action**
+- Ref: `paulvollmer/solidcraft-actions@v1` (or the commit SHA)
+- `version` input: `latest` or the pin you set, for example `0.65.0`
+- Custom `token`: yes / no (do not paste the token)
 
-**Expected behavior**
-A clear and concise description of what you expected to happen.
+**Runner**
+- `runs-on`: for example `ubuntu-latest` or `macos-latest`
+- OS and arch from the log, if shown: Linux or macOS, X64 or ARM64
 
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
+Supported runners are Linux x64, Linux ARM64, macOS x64, and macOS ARM64.
 
-**Desktop (please complete the following information):**
- - OS: [e.g. iOS]
- - Browser [e.g. chrome, safari]
- - Version [e.g. 22]
+**Workflow**
 
-**Smartphone (please complete the following information):**
- - Device: [e.g. iPhone6]
- - OS: [e.g. iOS8.1]
- - Browser [e.g. stock browser, safari]
- - Version [e.g. 22]
+```yaml
+- uses: paulvollmer/solidcraft-actions@v1
+  with:
+    version: "0.65.0"
+```
 
-**Additional context**
-Add any other context about the problem here.
+**Expected**
+What the step should have done. Useful checks are the `version` and `bin` outputs, `solidcraft-cli` on `PATH`, and `solidcraft-cli --version`.
+
+**Actual**
+Paste the failing step log. Remove tokens and other secrets. Typical failures are an invalid version, a missing release asset, a checksum mismatch, more or fewer than one `solidcraft-cli` binary in the archive, or `--version` not matching the requested release.
+
+**Anything else**
+Link the workflow run if it is public.
